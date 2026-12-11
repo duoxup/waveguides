@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "waveguides"
-version = "1.0.0"
+version = "1.0.1"
 description = "A Python package for computing waveguide mode properties, including cutoff frequencies, impedances, phase shifts, and field distributions for rectangular and circular waveguides."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -324,11 +324,13 @@ class WG(ABC):
         cls._wg_type = key
         WG._registry[key] = cls
 
-    def __init__(self, l, N, er, sigma):
+    def __init__(self, l, N, er, sigma, x0, y0):
         self.l = l
         self.N = N
         self.er = er
         self.sigma = sigma
+        self.x0 = x0
+        self.y0 = y0
         self.cross_tag = ""
 
     # -------------------------
@@ -505,8 +507,8 @@ class WG(ABC):
 class RecWG(WG):
     """Rectangular waveguide."""
 
-    def __init__(self, a=1, b=0.5, l=1, N=1, er=1, sigma=5.8e7):
-        super().__init__(l, N, er, sigma)
+    def __init__(self, a=1, b=0.5, l=1, N=1, er=1, sigma=5.8e7, x0=0, y0=0):
+        super().__init__(l, N, er, sigma, x0, y0)
         self.a = a
         self.b = b
         self.mode_info_list = calc_sorted_mode_info_rec(self.a, self.b, self.N, self.er)
@@ -589,8 +591,8 @@ class RecWG(WG):
 class CirWG(WG):
     """Circular waveguide."""
 
-    def __init__(self, r=1, l=1, N=1, er=1, sigma=5.8e7):
-        super().__init__(l, N, er, sigma)
+    def __init__(self, r=1, l=1, N=1, er=1, sigma=5.8e7, x0=0, y0=0):
+        super().__init__(l, N, er, sigma, x0, y0)
         self.r = r
         self.mode_info_list = calc_sorted_mode_info_cir(r, N, er)
         self.cross_tag = 'cir'
